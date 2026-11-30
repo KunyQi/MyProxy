@@ -4,7 +4,7 @@ There is only one entry point, shared by builds and deployments. Keep environmen
 
 ## 1. Prepare dependencies
 
-Install the .NET SDK 8.0.424 specified in global.json and Python 3.12+. Android builds need JDK 17, Android SDK platform 37.0 and Build Tools 37.0.0, with JAVA_HOME and ANDROID_HOME set on your machine. SDKs, caches and keys are not part of the source tree.
+Install the .NET SDK 8.0.424 specified in global.json and Python 3.12+. Android builds need JDK 17, Android SDK platform 37.2 and Build Tools 37.0.0, with JAVA_HOME and ANDROID_HOME set on your machine. SDKs, caches and keys are not part of the source tree.
 
 ## 2. Set the single entry point
 

@@ -40,9 +40,9 @@ The current workflows pin Action commits in [ci-cross-platform.yml](../.github/w
 
 - [actions/checkout](https://github.com/actions/checkout): v5.0.0.
 - [actions/setup-python](https://github.com/actions/setup-python): v7.1.0.
-- [actions/setup-dotnet](https://github.com/actions/setup-dotnet): v6.0.0.
-- [actions/setup-java](https://github.com/actions/setup-java): v6.0.1.
-- [android-actions/setup-android](https://github.com/android-actions/setup-android): v4.
+- [actions/setup-dotnet](https://github.com/actions/setup-dotnet): v6.1.0.
+- [actions/setup-java](https://github.com/actions/setup-java): v6.3.0.
+- [android-actions/setup-android](https://github.com/android-actions/setup-android): v4.0.4.
 - [actions/upload-artifact](https://github.com/actions/upload-artifact): v7.0.2.
 - [actions/download-artifact](https://github.com/actions/download-artifact): v8.0.2.
 - [actions/attest](https://github.com/actions/attest): v4.2.2.

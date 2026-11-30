@@ -217,11 +217,11 @@ public sealed class XrayTrafficStatsServiceTests
                 Assert.AreEqual(4096, received.Length);
             }
             await serve;
-            TrafficCounters? actual = await service.QueryAsync(apiPort, deadline.Token);
-            Assert.IsNotNull(actual);
-            Assert.IsTrue(actual.Value.UplinkBytes > 0);
-            Assert.IsTrue(actual.Value.DownlinkBytes >= 4096);
-            Assert.AreEqual(actual, await service.QueryAsync(apiPort, deadline.Token), "read must not reset counters");
+            TrafficCounters? baseline = await service.QueryAsync(apiPort, deadline.Token);
+            Assert.IsNotNull(baseline);
+            Assert.IsTrue(baseline.Value.UplinkBytes > 0);
+            Assert.IsTrue(baseline.Value.DownlinkBytes >= 4096);
+            Assert.AreEqual(baseline, await service.QueryAsync(apiPort, deadline.Token), "read must not reset counters");
 
             using var cli = new Process { StartInfo = StartInfo(corePath, "api", "statsquery", $"--server=127.0.0.1:{apiPort}") };
             cli.StartInfo.RedirectStandardOutput = true;
@@ -239,7 +239,7 @@ public sealed class XrayTrafficStatsServiceTests
                 if (name is not (Up or Down)) continue;
                 JsonElement value = stat.GetProperty("value");
                 long counterValue = value.ValueKind == JsonValueKind.String ? long.Parse(value.GetString()!) : value.GetInt64();
-                Assert.AreEqual(name == Up ? actual.Value.UplinkBytes : actual.Value.DownlinkBytes, counterValue);
+                Assert.AreEqual(name == Up ? baseline.Value.UplinkBytes : baseline.Value.DownlinkBytes, counterValue);
             }
 
             const int count = 50;
@@ -248,7 +248,7 @@ public sealed class XrayTrafficStatsServiceTests
             long allocatedBefore = GC.GetTotalAllocatedBytes(precise: true);
             var watch = Stopwatch.StartNew();
             for (int sample = 0; sample < count; sample++)
-                Assert.AreEqual(actual, await service.QueryAsync(apiPort, deadline.Token));
+                Assert.AreEqual(baseline, await service.QueryAsync(apiPort, deadline.Token));
             watch.Stop();
             TestContext.WriteLine($"Reused HTTP/2: {count} queries; wall={watch.Elapsed.TotalMilliseconds:F2} ms; client CPU={(currentProcess.TotalProcessorTime - cpuBefore).TotalMilliseconds:F2} ms; managed allocated={GC.GetTotalAllocatedBytes(true) - allocatedBefore} B; child processes=0");
             if (Environment.GetEnvironmentVariable("MYPROXY_STATS_BENCHMARK") == "1")

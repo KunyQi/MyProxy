@@ -21,7 +21,7 @@ This file records the open-source projects used by the current source, their ver
 | [systemd](https://github.com/systemd/systemd), [GNU Bash](https://www.gnu.org/software/bash/), [GLib / GSettings](https://docs.gtk.org/gio/class.Settings.html) | User/server service management, deployment scripts, GNOME proxy settings |
 | [.NET SDK](https://github.com/dotnet/sdk), [MSBuild](https://github.com/dotnet/msbuild) | SDK 8.0.424, see [global.json](../global.json); build and publish |
 | [OpenJDK](https://github.com/openjdk/jdk17u), [Gradle](https://github.com/gradle/gradle), [AGP](https://android.googlesource.com/platform/tools/base/), [Android SDK Build Tools](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/tools/aapt2/) | JDK 17, Gradle 9.9.2, AGP 9.5.3, SDK/Build Tools 37; the wrapper JAR and distribution digests are pinned |
-| [MSTest](https://github.com/microsoft/testfx), [VSTest](https://github.com/microsoft/vstest) | MSTest Framework/Adapter 3.11.1, Microsoft.NET.Test.Sdk 18.12.0; Windows/Linux test projects |
+| [MSTest](https://github.com/microsoft/testfx), [VSTest](https://github.com/microsoft/vstest) | MSTest Framework/Adapter 4.5.3, Microsoft.NET.Test.Sdk 18.12.0; Windows/Linux test projects |
 | [JUnit 4](https://github.com/junit-team/junit4), [Hamcrest](https://github.com/hamcrest/JavaHamcrest) | JUnit 4.13.2 and its transitive assertion library; Android JVM tests |
 | [MkDocs](https://github.com/mkdocs/mkdocs), [Material for MkDocs](https://github.com/squidfunk/mkdocs-material), [jieba](https://github.com/fxsjy/jieba) | Documentation site build tools (BSD-2-Clause / MIT / MIT); versions and digests in [docs-requirements.txt](../scripts/docs-requirements.txt); used only to generate the documentation site, never part of client or server artifacts |
 | [Go](https://go.dev/), [Go mobile](https://pkg.go.dev/golang.org/x/mobile) | The native AAR records Go 1.27.1 and mobile 8b95e45f8d3e; the bridge source files keep the Go Authors' copyright headers and the [full BSD license text](../licenses/Go-BSD-3-Clause.txt); regular client builds do not need to recompile the Go core |
@@ -38,7 +38,7 @@ The specific transitive packages of managed libraries are recorded by NuGet's pr
 
 The current workflows pin Action commits in [ci-cross-platform.yml](../.github/workflows/ci-cross-platform.yml) and the [documentation site workflow](../.github/workflows/pages.yml), using the following open-source tools:
 
-- [actions/checkout](https://github.com/actions/checkout): v5.0.0.
+- [actions/checkout](https://github.com/actions/checkout): v7.0.1.
 - [actions/setup-python](https://github.com/actions/setup-python): v7.1.0.
 - [actions/setup-dotnet](https://github.com/actions/setup-dotnet): v6.1.0.
 - [actions/setup-java](https://github.com/actions/setup-java): v6.3.0.

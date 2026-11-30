@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      # init and analyze must run the same CodeQL version, or analyze fails.
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
   - package-ecosystem: nuget
     directories:
       - /windows/MyProxy
@@ -16,6 +21,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Avalonia 12 needs a newer C# compiler than the pinned .NET 8 SDK
+      # (global.json); upgrade it together with the SDK, not on its own.
+      - dependency-name: "Avalonia*"
+        update-types: ["version-update:semver-major"]
     groups:
       dotnet-dependencies:
         patterns:

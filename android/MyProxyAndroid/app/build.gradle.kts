@@ -177,7 +177,13 @@ val prepareMyProxyLicenseAssets = tasks.register<PrepareMyProxyLicenseAssets>("p
 
 android {
     namespace = "com.myproxy.android"
-    compileSdk = 37
+    // Compose 1.13+ requires compiling against API 37.1 or later; targetSdk
+    // and minSdk below are unaffected.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {

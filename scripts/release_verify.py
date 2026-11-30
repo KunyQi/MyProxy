@@ -222,9 +222,9 @@ WINDOWS_RUNTIME_PACKAGES = {
     "runtimepack.Microsoft.NETCore.App.Runtime.win-x64": "Microsoft.NETCore.App.Runtime.win-x64",
     "runtimepack.Microsoft.WindowsDesktop.App.Runtime.win-x64": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
 }
-EXPECTED_GRADLE_DISTRIBUTION = "gradle-9.8.2-bin.zip"
-EXPECTED_GRADLE_DISTRIBUTION_SHA256 = "21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607"
-EXPECTED_GRADLE_WRAPPER_JAR_SHA256 = "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
+EXPECTED_GRADLE_DISTRIBUTION = "gradle-9.9.2-bin.zip"
+EXPECTED_GRADLE_DISTRIBUTION_SHA256 = "971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
+EXPECTED_GRADLE_WRAPPER_JAR_SHA256 = "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8"
 
 
 class ReleaseVerificationError(RuntimeError):
